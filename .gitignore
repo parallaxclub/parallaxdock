@@ -1,0 +1,18 @@
+# Сборка
+bin/
+obj/
+dist/
+publish/
+*.exe
+*.zip
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Прочее
+*.log
+Thumbs.db
+desktop.ini

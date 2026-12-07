@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ParallaxDock</AssemblyName>
+    <RootNamespace>ParallaxDock</RootNamespace>
+
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>1.5.0</Version>
+    <Product>Parallax Dock</Product>
+    <Company>Parallax Dock</Company>
+
+    <!-- Лёгкий фоновый процесс: меньше потоков сборщика мусора и меньше памяти -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
+  </ItemGroup>
+
+</Project>

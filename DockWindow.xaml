@@ -1,0 +1,43 @@
+<Window x:Class="ParallaxDock.DockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Parallax Dock — док" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize" Topmost="False"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" Focusable="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="12">
+
+    <Window.Resources>
+        <!-- Подсказка над значком: тёмное стекло с рамкой цвета приложения -->
+        <Style TargetType="ToolTip">
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="HasDropShadow" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Border Background="{DynamicResource WindowBgBrush}" BorderBrush="{DynamicResource AccentLineBrush}"
+                                BorderThickness="1" CornerRadius="9" Padding="11,5">
+                            <ContentPresenter TextElement.Foreground="{DynamicResource TextBrush}"
+                                              TextElement.FontSize="12.5"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border x:Name="Panel" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                BorderThickness="1" Padding="12,10"
+                AllowDrop="True" DragOver="Panel_DragOver" Drop="Panel_Drop"
+                MouseEnter="Panel_MouseEnter" MouseMove="Panel_MouseMove" MouseLeave="Panel_MouseLeave"
+                MouseRightButtonUp="Panel_RightClick">
+            <Grid>
+                <StackPanel x:Name="Row" Orientation="Horizontal" VerticalAlignment="Bottom"/>
+                <TextBlock x:Name="EmptyHint" Visibility="Collapsed" VerticalAlignment="Center"
+                           HorizontalAlignment="Center" Margin="18,0"
+                           Foreground="{DynamicResource SubtleBrush}"
+                           Text="Перетащи сюда программы, папки или файлы"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
