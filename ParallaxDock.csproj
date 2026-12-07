@@ -13,7 +13,10 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>1.5.0</Version>
     <Product>Parallax Dock</Product>
-    <Company>Parallax Dock</Company>
+    <Company>PARALLAX CLUB</Company>
+    <Authors>Dizmoralkin</Authors>
+    <Description>Parallax Dock — заборы, док и виджеты для рабочего стола Windows 11</Description>
+    <Copyright>© 2026 PARALLAX CLUB</Copyright>
 
     <!-- Лёгкий фоновый процесс: меньше потоков сборщика мусора и меньше памяти -->
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>

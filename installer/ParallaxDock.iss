@@ -5,13 +5,21 @@
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0"
 #endif
+#define MyAppPublisher "PARALLAX CLUB"
 #define MyAppExe "ParallaxDock.exe"
 
 [Setup]
 AppId={{C7A41E92-3B58-4D0F-A6E1-92D4F7B03C18}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher={#MyAppName}
+AppVerName={#MyAppName} {#MyAppVersion}
+AppPublisher={#MyAppPublisher}
+AppCopyright=© 2026 {#MyAppPublisher}
+VersionInfoVersion={#MyAppVersion}
+VersionInfoCompany={#MyAppPublisher}
+VersionInfoProductName={#MyAppName}
+VersionInfoDescription={#MyAppName} Setup
+VersionInfoCopyright=© 2026 {#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes

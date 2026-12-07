@@ -66,7 +66,10 @@ Write-Host "Using: $iscc"
 
 # ---- 4. Build the installer -------------------------------------------
 Step "Building the installer"
-& $iscc "$PSScriptRoot\installer\ParallaxDock.iss"
+# Версия берётся из ParallaxDock.csproj, чтобы установщик и программа не расходились
+$version = ([xml](Get-Content "$PSScriptRoot\ParallaxDock.csproj")).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+if (-not $version) { $version = "1.0.0" }
+& $iscc "/DMyAppVersion=$version" "$PSScriptRoot\installer\ParallaxDock.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup compile failed (see messages above)" }
 
 $out = "$PSScriptRoot\dist\ParallaxDock-Setup.exe"
